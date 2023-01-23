@@ -71,6 +71,9 @@ waitForNetwork()
 	 status="$([  -f  /tmp/route_available ] && echo "open" ||echo "closed")"
          if [ "$status" = "open" ] ; then
             log "connectivity check passed"
+            # Kept for non-community builds so that they can use their app.
+            residentApp=""
+            appurl=$residentApp
             break;
          else
             log "connectivity check failed"
@@ -79,6 +82,8 @@ waitForNetwork()
     }
     done
 }
+
+appurl=$offlineApp
 
 if [ -n "$COMMUNITY_BUILDS" ]; then
 	waitForServer
@@ -89,12 +94,6 @@ fi
 if [ -f /lib/rdk/insertPartnerId.sh ] ;then
       /lib/rdk/insertPartnerId.sh  
 fi  
-
-appurl=$offlineApp
-
-if [ -f  /tmp/route_available ] ; then
-  appurl=$residentApp
-fi
 
 log "Selected reference app is $appurl"
 
